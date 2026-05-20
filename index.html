@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vero | Premium Aluminium Furniture & Craftsmanship</title>
+    <!-- Tailwind CSS for sleek, modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Tailwind configuration to enable class-based dark mode
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            50: '#eef2f6',
+                            100: '#dbe5ef',
+                            500: '#1d4ed8',
+                            800: '#1e3a8a',
+                            900: '#0f172a', // Deep dark mode background
+                            950: '#030712'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons for clean UI iconography -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Smooth transitions for theme switching */
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 font-sans antialiased">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-navy-900/80 border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl px-6 h-20 flex items-center justify-between mx-auto">
+            <!-- Logo -->
+            <a href="#" class="text-3xl font-black tracking-wider text-navy-800 dark:text-white">
+                VERO<span class="text-blue-600">.</span>
+            </a>
+
+            <!-- Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 font-medium">
+                <a href="#features" class="hover:text-blue-600 transition-colors">Why Aluminium</a>
+                <a href="#services" class="hover:text-blue-600 transition-colors">Our Works</a>
+                <a href="#gallery" class="hover:text-blue-600 transition-colors">Gallery</a>
+                <a href="#contact" class="hover:text-blue-600 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Theme Toggle & CTA -->
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all" aria-label="Toggle theme">
+                    <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                </button>
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-navy-800 dark:bg-white text-white dark:text-navy-950 font-medium hover:opacity-90 transition-opacity shadow-sm">
+                    Get a Quote
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative py-20 lg:py-32 overflow-hidden">
+        <div class="max-w-7xl px-6 mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6 text-center lg:text-left">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-blue-50 dark:bg-navy-900 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/50">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Precision-Engineered Structures
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-navy-800 dark:text-white leading-tight">
+                    The Future of Furniture is <span class="text-blue-600 dark:text-blue-500">Aluminium</span>
+                </h1>
+                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    At Vero, we forge high-end, weather-resistant, and structural custom aluminium furniture. Combining architectural-grade durability with minimalist modern design.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#services" class="w-full sm:w-auto px-8 py-4 text-center rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 shadow-lg shadow-blue-600/20 dark:shadow-none transition-all">
+                        Explore Our Works
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 text-center rounded-xl border border-slate-300 dark:border-slate-700 font-medium hover:bg-slate-100 dark:hover:bg-slate-900 transition-all">
+                        Consult an Expert
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Graphic/Abstract Representation of Premium Metal Design -->
+            <div class="relative flex justify-center items-center">
+                <div class="absolute w-72 h-72 sm:w-96 sm:h-96 bg-blue-600/10 dark:bg-blue-500/5 rounded-full blur-3xl -z-10"></div>
+                <div class="w-full max-w-md aspect-square rounded-3xl bg-gradient-to-br from-navy-800 to-slate-900 p-8 flex flex-col justify-between text-white shadow-2xl relative overflow-hidden border border-slate-700/50">
+                    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-500/20 via-transparent to-transparent"></div>
+                    <div class="flex justify-between items-start z-10">
+                        <i data-lucide="layers" class="w-12 h-12 text-blue-400"></i>
+                        <span class="text-xs tracking-widest uppercase font-bold opacity-60">Architectural Grade</span>
+                    </div>
+                    <div class="space-y-2 z-10">
+                        <p class="text-2xl font-bold tracking-tight">Sleek. Light. Indestructible.</p>
+                        <p class="text-sm opacity-70">Custom-tailored aluminium works engineered to endure generations without corrosion or wear.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Advantages Section -->
+    <section id="features" class="py-20 bg-slate-100 dark:bg-navy-900/40 transition-colors">
+        <div class="max-w-7xl px-6 mx-auto">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-3xl font-bold text-navy-800 dark:text-white sm:text-4xl">Why Aluminium?</h2>
+                <p class="text-slate-600 dark:text-slate-400">Traditional wood and heavy iron belong in the past. Discover the engineering benefits behind every piece we build.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white dark:bg-navy-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-navy-800 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                        <i data-lucide="droplet-off" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-800 dark:text-white">100% Rust & Corrosion Proof</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Perfect for both interior luxury and harsh outdoor conditions. Rain, humidity, and UV rays will never degrade the structure.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-white dark:bg-navy-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-navy-800 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                        <i data-lucide="feather" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-800 dark:text-white">Lightweight Strength</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Boasts one of the highest strength-to-weight ratios of any metal. Easily movable, structurally uncompromising.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-white dark:bg-navy-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-navy-800 flex items-center justify-center text-blue-600 dark:text-blue-400">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy-800 dark:text-white">Flawless Modern Finishes</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Finished with high-grade powder coating or anodization. Smooth textures available in matte, metallic, and deep hues.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Work Spectrum -->
+    <section id="services" class="py-20">
+        <div class="max-w-7xl px-6 mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+                <div class="space-y-4">
+                    <h2 class="text-3xl font-bold text-navy-800 dark:text-white sm:text-4xl">Our Specializations</h2>
+                    <p class="text-slate-600 dark:text-slate-400 max-w-xl">From custom-designed domestic furniture to robust architectural fixtures, we tailor premium solutions.</p>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-semibold hover:underline">
+                    Request custom specifications <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 transition-all space-y-3">
+                    <i data-lucide="armchair" class="w-8 h-8 text-blue-600"></i>
+                    <h4 class="text-lg font-bold text-navy-800 dark:text-white">Luxury Furniture</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Minimalist dining setups, lounge frames, and pristine modular configurations.</p>
+                </div>
+                <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 transition-all space-y-3">
+                    <i data-lucide="chef-hat" class="w-8 h-8 text-blue-600"></i>
+                    <h4 class="text-lg font-bold text-navy-800 dark:text-white">Modular Kitchens</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Waterproof, pest-resistant, fireproof kitchen frames and internal cabinetry.</p>
+                </div>
+                <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 transition-all space-y-3">
+                    <i data-lucide="door-open" class="w-8 h-8 text-blue-600"></i>
+                    <h4 class="text-lg font-bold text-navy-800 dark:text-white">Doors & Windows</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Premium acoustic-insulated sliding doors and heavy-gauge casement systems.</p>
+                </div>
+                <div class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 transition-all space-y-3">
+                    <i data-lucide="building" class="w-8 h-8 text-blue-600"></i>
+                    <h4 class="text-lg font-bold text-navy-800 dark:text-white">Architectural Works</h4>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm">Custom facades, high-end louvers, partition setups, and durable railings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Placeholder Gallery Section to exhibit works -->
+    <section id="gallery" class="py-20 bg-slate-100 dark:bg-navy-900/40 transition-colors">
+        <div class="max-w-7xl px-6 mx-auto">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <h2 class="text-3xl font-bold text-navy-800 dark:text-white sm:text-4xl">Featured Commissions</h2>
+                <p class="text-slate-600 dark:text-slate-400">A glance at our clean minimalist design and structural fabrications.</p>
+            </div>
+
+            <!-- Stylized CSS layouts standing in for images to showcase cleanly without needing external image files -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="group relative overflow-hidden rounded-2xl bg-gradient-to-b from-navy-800 to-navy-900 aspect-[4/3] p-6 flex flex-col justify-end text-white border border-slate-200 dark:border-slate-800">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-10 group-hover:scale-110 transition-transform duration-500">
+                        <i data-lucide="layout" class="w-40 h-40"></i>
+                    </div>
+                    <div class="z-10">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Interior Living</span>
+                        <h5 class="text-xl font-bold mt-1">Slim-Profile Dining Set</h5>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl bg-gradient-to-b from-slate-800 to-slate-900 aspect-[4/3] p-6 flex flex-col justify-end text-white border border-slate-200 dark:border-slate-800">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-10 group-hover:scale-110 transition-transform duration-500">
+                        <i data-lucide="grid" class="w-40 h-40"></i>
+                    </div>
+                    <div class="z-10">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Kitchen Systems</span>
+                        <h5 class="text-xl font-bold mt-1">Anodized Matt-Black Cabinetry</h5>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden rounded-2xl bg-gradient-to-b from-blue-900 to-navy-950 aspect-[4/3] p-6 flex flex-col justify-end text-white border border-slate-200 dark:border-slate-800">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-10 group-hover:scale-110 transition-transform duration-500">
+                        <i data-lucide="home" class="w-40 h-40"></i>
+                    </div>
+                    <div class="z-10">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">External Fitments</span>
+                        <h5 class="text-xl font-bold mt-1">Thermal-Break Sliding Panels</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation / Contact Form Section -->
+    <section id="contact" class="py-20">
+        <div class="max-w-7xl px-6 mx-auto">
+            <div class="bg-navy-800 dark:bg-navy-900 text-white rounded-3xl overflow-hidden shadow-xl grid lg:grid-cols-5 border border-slate-800">
+                <!-- Info Column -->
+                <div class="lg:col-span-2 p-8 sm:p-12 bg-gradient-to-br from-navy-900 to-navy-800 flex flex-col justify-between space-y-12 border-b lg:border-b-0 lg:border-r border-slate-800/80">
+                    <div class="space-y-4">
+                        <h3 class="text-3xl font-bold tracking-tight">Let's build something enduring.</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Share rough measurements, architectural briefs, or simple furniture concept ideas. Our technical estimators will provide a formal itemized projection.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4 text-sm text-slate-300">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-blue-400"></i>
+                            <span>build@veroaluminium.com</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-blue-400"></i>
+                            <span>+1 (555) 837-6258</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-blue-400"></i>
+                            <span>Industrial Zone Sector 4, Suite V</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Column -->
+                <form class="lg:col-span-3 p-8 sm:p-12 space-y-6" onsubmit="event.preventDefault(); alert('Thank you! Vero project engineers will connect with you within 24 hours.');">
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-wider text-slate-400" for="form-name">Full Name</label>
+                            <input class="w-full bg-navy-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors" type="text" id="form-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-wider text-slate-400" for="form-email">Email Address</label>
+                            <input class="w-full bg-navy-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors" type="email" id="form-email" placeholder="john@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-wider text-slate-400" for="form-scope">Scope of Work</label>
+                        <select class="w-full bg-navy-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-blue-500 transition-colors" id="form-scope">
+                            <option class="text-navy-950">Custom Loose Furniture</option>
+                            <option class="text-navy-950">Modular Kitchen Installation</option>
+                            <option class="text-navy-950">Architectural Doors / Windows</option>
+                            <option class="text-navy-950">Bulk Industrial / Corporate Contracting</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-wider text-slate-400" for="form-message">Project Parameters / Details</label>
+                        <textarea class="w-full bg-navy-950/50 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors h-32 resize-none" id="form-message" placeholder="Describe layout configurations, size parameters or timeline context..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg transition-all text-center">
+                        Submit Project Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-navy-950 border-t border-slate-200 dark:border-slate-900 py-12 transition-colors">
+        <div class="max-w-7xl px-6 mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-slate-500 dark:text-slate-400">
+            <p>&copy; 2026 Vero Premium Aluminium Works. All rights reserved.</p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-blue-500 transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-blue-500 transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme Control & Icon initialization logic script -->
+    <script>
+        // System preference listener and local storage setting check
+        const htmlElement = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+                htmlElement.classList.add('dark');
+            } else {
+                htmlElement.classList.remove('dark');
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Initialize theme and trigger Lucide SVG rendering engine
+        initTheme();
+        lucide.createIcons();
+    </script>
+</body>
+</html>

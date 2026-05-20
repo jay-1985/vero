@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Farine — Artisan Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #FAF3E4;
+    --cream-dark: #F0E6CE;
+    --brown: #3B1F0E;
+    --brown-mid: #6B3A20;
+    --brown-light: #A0613A;
+    --rose: #C8705A;
+    --rose-light: #E8B4A2;
+    --sage: #7A8C6E;
+    --gold: #C9952A;
+    --white: #FEFCF8;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--cream);
+    color: var(--brown);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(250,243,228,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(59,31,14,0.08);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(59,31,14,0.08); }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--brown);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--rose); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--brown-mid);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  .nav-cta {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--white);
+    background: var(--brown);
+    padding: 0.65rem 1.6rem;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--rose); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--rose);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 5vw, 5.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--brown);
+    margin-bottom: 1.8rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-desc {
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--brown-mid);
+    max-width: 420px;
+    margin-bottom: 2.8rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--white);
+    background: var(--brown);
+    padding: 1rem 2.2rem;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--rose); transform: translateY(-2px); }
+
+  .btn-ghost {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--brown);
+    border-bottom: 1px solid var(--brown);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--rose); border-color: var(--rose); }
+
+  .hero-right {
+    position: relative;
+    background: var(--cream-dark);
+    overflow: hidden;
+    animation: fadeIn 1.2s ease both 0.2s;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 60%, rgba(200,112,90,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 20%, rgba(201,149,42,0.12) 0%, transparent 50%);
+    z-index: 1;
+  }
+
+  .hero-img-box {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    padding: 3rem;
+  }
+
+  .bread-illustration {
+    width: min(380px, 90%);
+    height: min(380px, 90%);
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9rem;
+    box-shadow: 0 30px 80px rgba(59,31,14,0.15);
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+  }
+  .bread-illustration::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    height: 20px;
+    background: rgba(59,31,14,0.08);
+    border-radius: 50%;
+    filter: blur(8px);
+  }
+
+  .hero-badge {
+    position: absolute;
+    top: 3rem; right: 3rem;
+    background: var(--brown);
+    color: var(--cream);
+    border-radius: 50%;
+    width: 110px; height: 110px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 3;
+    animation: spin 20s linear infinite;
+  }
+  .hero-badge-inner {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-badge-sub {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-top: 3px;
+  }
+
+  /* ── STRIP ── */
+  .strip {
+    background: var(--brown);
+    padding: 1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .strip-inner {
+    display: inline-flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+  }
+  .strip-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .strip-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--rose);
+    flex-shrink: 0;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 70vh;
+  }
+
+  .about-img {
+    background: var(--cream-dark);
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+  }
+  .about-img-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+  }
+
+  .about-pattern {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0.06;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--brown) 0,
+      var(--brown) 1px,
+      transparent 0,
+      transparent 50%
+    );
+    background-size: 24px 24px;
+  }
+
+  .about-content {
+    padding: 6rem 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--white);
+  }
+
+  .section-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 600;
+    line-height: 1.18;
+    color: var(--brown);
+    margin-bottom: 1.4rem;
+  }
+  .section-title em { font-style: italic; color: var(--rose); }
+
+  .section-body {
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--brown-mid);
+    margin-bottom: 1.2rem;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 3rem;
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--cream-dark);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--rose);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--brown-mid);
+    margin-top: 4px;
+  }
+
+  /* ── MENU ── */
+  #menu {
+    padding: 7rem 4rem;
+    background: var(--cream);
+  }
+
+  .menu-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: none;
+    border: 1px solid transparent;
+    color: var(--brown-mid);
+    padding: 0.55rem 1.4rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { border-color: var(--brown-mid); color: var(--brown); }
+  .tab-btn.active { background: var(--brown); color: var(--cream); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .menu-card {
+    background: var(--white);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(59,31,14,0.1);
+  }
+
+  .menu-card-img {
+    height: 200px;
+    background: var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-card-img::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40%;
+    background: linear-gradient(to top, rgba(59,31,14,0.06), transparent);
+  }
+
+  .menu-card-body { padding: 1.4rem 1.6rem; }
+
+  .menu-card-tag {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .menu-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--brown);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .menu-card-desc {
+    font-size: 0.98rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--brown-mid);
+    margin-bottom: 1rem;
+  }
+
+  .menu-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--cream-dark);
+  }
+
+  .menu-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--rose);
+  }
+
+  .card-btn {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--cream);
+    border: 1px solid var(--brown-light);
+    color: var(--brown);
+    padding: 0.45rem 1rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .card-btn:hover { background: var(--brown); color: var(--cream); border-color: var(--brown); }
+
+  /* ── SPECIALS ── */
+  #specials {
+    background: var(--brown);
+    padding: 7rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #specials::before {
+    content: 'TODAY';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 20rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.025);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.04em;
+  }
+
+  .specials-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    position: relative;
+  }
+  .specials-header .section-label { justify-content: center; color: var(--rose-light); }
+  .specials-header .section-label::before { background: var(--rose-light); }
+  .specials-header .section-title { color: var(--cream); }
+
+  .specials-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .special-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: background 0.3s;
+  }
+  .special-card:hover { background: rgba(255,255,255,0.1); }
+  .special-card.featured {
+    background: var(--rose);
+    border-color: transparent;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .special-emoji { font-size: 2.4rem; margin-bottom: 1rem; display: block; }
+
+  .special-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .special-desc {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.6;
+    color: rgba(250,243,228,0.75);
+    margin-bottom: 1.2rem;
+  }
+
+  .special-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .special-card.featured .special-price { color: var(--white); }
+
+  .special-available {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(250,243,228,0.5);
+    margin-top: 0.6rem;
+  }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials {
+    padding: 7rem 4rem;
+    background: var(--white);
+  }
+
+  .testimonials-header { text-align: center; margin-bottom: 4rem; }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .testimonial-card {
+    background: var(--cream);
+    border-radius: 4px;
+    padding: 2rem 2.2rem;
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    color: var(--rose-light);
+    position: absolute;
+    top: -0.5rem;
+    left: 1.5rem;
+    line-height: 1;
+    opacity: 0.5;
+  }
+
+  .testimonial-text {
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--brown-mid);
+    font-style: italic;
+    margin-bottom: 1.4rem;
+    padding-top: 1.5rem;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--rose-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--rose);
+  }
+  .author-name {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--brown);
+  }
+  .author-role {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    color: var(--brown-mid);
+    margin-top: 1px;
+  }
+
+  .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.6rem; }
+
+  /* ── CONTACT / HOURS ── */
+  #contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 60vh;
+  }
+
+  .contact-map {
+    background: var(--cream-dark);
+    position: relative;
+    overflow: hidden;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .map-placeholder {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .map-placeholder-pin {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 1rem;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .map-address {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--brown);
+    line-height: 1.6;
+  }
+
+  .contact-info {
+    background: var(--brown);
+    padding: 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .contact-info .section-label { color: var(--rose-light); }
+  .contact-info .section-label::before { background: var(--rose-light); }
+  .contact-info .section-title { color: var(--cream); }
+
+  .hours-table { margin-top: 2rem; width: 100%; }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .hours-day {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(250,243,228,0.6);
+  }
+  .hours-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--cream);
+  }
+  .hours-time.closed { color: var(--rose-light); font-style: italic; }
+
+  .contact-links {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 2.4rem;
+  }
+  .contact-link {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cream);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.65rem 1.4rem;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { background: var(--rose); border-color: var(--rose); }
+
+  /* ── NEWSLETTER ── */
+  #newsletter {
+    background: var(--rose);
+    padding: 5rem 4rem;
+    text-align: center;
+  }
+  .newsletter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .newsletter-subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(254,252,248,0.85);
+    margin-bottom: 2rem;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .newsletter-input {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--brown);
+    background: var(--white);
+    border: none;
+    border-radius: 2px;
+    padding: 0.9rem 1.6rem;
+    width: 300px;
+    outline: none;
+  }
+  .newsletter-input::placeholder { color: var(--brown-light); }
+  .newsletter-btn {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--brown);
+    color: var(--cream);
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .newsletter-btn:hover { background: #5C2E12; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1E0D06;
+    color: var(--cream);
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+  .footer-brand-name span { color: var(--rose); }
+
+  .footer-desc {
+    font-size: 0.95rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(250,243,228,0.55);
+    margin-bottom: 1.6rem;
+  }
+
+  .social-links { display: flex; gap: 0.8rem; }
+  .social-link {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: var(--cream);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .social-link:hover { border-color: var(--rose); background: var(--rose); }
+
+  .footer-col-title {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(250,243,228,0.4);
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.65rem; }
+  .footer-links a {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: rgba(250,243,228,0.65);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--rose-light); }
+
+  .footer-bottom {
+    background: #120804;
+    padding: 1.4rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-bottom p {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    color: rgba(250,243,228,0.3);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── MENU FILTERING ── */
+  .menu-category { display: none; }
+  .menu-category.active { display: contents; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 380px; }
+    .hero-left { padding: 4rem 2rem; }
+    #about { grid-template-columns: 1fr; }
+    .about-img { min-height: 300px; }
+    .about-content { padding: 3rem 2rem; }
+    .specials-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; }
+    .contact-info { padding: 3rem 2rem; }
+    footer { grid-template-columns: 1fr 1fr; }
+    #menu { padding: 5rem 2rem; }
+    #specials { padding: 5rem 2rem; }
+    #testimonials { padding: 5rem 2rem; }
+    #newsletter { padding: 4rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">La <span>Farine</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#specials">Specials</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Artisan Bakery · Est. 1998</p>
+    <h1 class="hero-title">Baked with<br><em>love</em> &<br>tradition</h1>
+    <p class="hero-desc">Every loaf, pastry, and cake is handcrafted from the finest ingredients, following time-honored recipes passed down through generations.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-box">
+      <div class="bread-illustration">🥐</div>
+    </div>
+    <div class="hero-badge">
+      <span class="hero-badge-inner">25+</span>
+      <span class="hero-badge-sub">Years of craft</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item"><span class="strip-dot"></span> Sourdough Loaves</span>
+    <span class="strip-item"><span class="strip-dot"></span> Croissants &amp; Viennoiserie</span>
+    <span class="strip-item"><span class="strip-dot"></span> Custom Cakes</span>
+    <span class="strip-item"><span class="strip-dot"></span> Seasonal Tarts</span>
+    <span class="strip-item"><span class="strip-dot"></span> Fresh Breads Daily</span>
+    <span class="strip-item"><span class="strip-dot"></span> Pastries &amp; Cookies</span>
+    <span class="strip-item"><span class="strip-dot"></span> Wedding Cakes</span>
+    <span class="strip-item"><span class="strip-dot"></span> Gluten-Free Options</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="strip-item"><span class="strip-dot"></span> Sourdough Loaves</span>
+    <span class="strip-item"><span class="strip-dot"></span> Croissants &amp; Viennoiserie</span>
+    <span class="strip-item"><span class="strip-dot"></span> Custom Cakes</span>
+    <span class="strip-item"><span class="strip-dot"></span> Seasonal Tarts</span>
+    <span class="strip-item"><span class="strip-dot"></span> Fresh Breads Daily</span>
+    <span class="strip-item"><span class="strip-dot"></span> Pastries &amp; Cookies</span>
+    <span class="strip-item"><span class="strip-dot"></span> Wedding Cakes</span>
+    <span class="strip-item"><span class="strip-dot"></span> Gluten-Free Options</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img">
+    <div class="about-pattern"></div>
+    <div class="about-img-inner">🍞</div>
+  </div>
+  <div class="about-content">
+    <p class="section-label reveal">Our Story</p>
+    <h2 class="section-title reveal">A passion for <em>craft</em> since 1998</h2>
+    <p class="section-body reveal">La Farine was born in a small kitchen in the heart of the city, where our founder Marie Dupont began baking traditional French breads for her neighbours. Word spread quickly — and so did the aroma of fresh sourdough.</p>
+    <p class="section-body reveal">Today, we still bake every item by hand using organic flours, wild yeast starters, and seasonal ingredients sourced from local farms. Our ovens run from 3 AM every morning so your morning loaf is always perfectly fresh.</p>
+    <div class="stats-row reveal">
+      <div>
+        <div class="stat-num">48</div>
+        <div class="stat-label">Items baked daily</div>
+      </div>
+      <div>
+        <div class="stat-num">3 AM</div>
+        <div class="stat-label">We start baking</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Organic flour</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <p class="section-label reveal" style="justify-content:center;">What we offer</p>
+    <h2 class="section-title reveal">Fresh from the <em>oven</em></h2>
+    <div class="menu-tabs">
+      <button class="tab-btn active" data-cat="all">All</button>
+      <button class="tab-btn" data-cat="breads">Breads</button>
+      <button class="tab-btn" data-cat="pastries">Pastries</button>
+      <button class="tab-btn" data-cat="cakes">Cakes</button>
+      <button class="tab-btn" data-cat="drinks">Drinks</button>
+    </div>
+  </div>
+
+  <div class="menu-grid">
+    <!-- Breads -->
+    <div class="menu-card reveal" data-cat="breads">
+      <div class="menu-card-img" style="background:#F5EDD8;">🍞</div>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Breads</span>
+        <h3 class="menu-card-name">Country Sourdough</h3>
+        <p class="menu-card-desc">A rustic, open-crumb loaf with a crackling crust, fermented for 24 hours with our house starter.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">₹220</span>
+          <button class="card-btn">Add to order</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="breads">
+      <div class="menu-card-img" style="background:#EDE4D0;">🫓</div>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Breads</span>
+        <h3 class="menu-card-name">Multigrain Boule</h3>
+        <p class="menu-card-desc">Seven whole grains and seeds baked into a dense, nutty loaf rich in fibre and flavour.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">₹240</span>
+          <button class="card-btn">Add to order</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="breads">
+      <div class="menu-card-img" style="background:#F0E2C8;">🥖</div>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Breads</span>
+        <h3 class="menu-card-name">Classic Baguette</h3>
+        <p class="menu-card-desc">Crisp golden crust with a light, airy interior. Baked fresh every two hours throughout the day.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">₹80</span>
+          <button class="card-btn">Add to order</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pastries -->
+    <div class="menu-card reveal" data-cat="pastries">
+      <div class="menu-card-img" style="background:#FAE8D4;">🥐</div>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Pastries</span>
+        <h3 class="menu-card-name">Butter Croissant</h3>
+        <p class="menu-card-desc">Laminated with French AOP butter for a deeply flaky, golden, melt-in-your-mouth result.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">₹110</span>
+          <button class="card-btn">Add to order</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="pastries">
+      <div class="menu-card-img" style="background:#F5DDD0;">🍩</div>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Pastries</span>
+        <h3 class="menu-card-name">Pain au Chocolat</h3>
+        <p class="menu-card-desc">Two batons of 70% dark Belgian chocolate tucked inside our signature croissant dough.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">₹130</span>
+          <button class="card-btn">Add to order</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="pastries">
+      <div class="menu-card-img" style="background:#FAE4D2;">🥧</div>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Pastries</span>
+        <h3 class="menu-card-name">Seasonal Fruit Tart</h3>
+        <p class="menu-card-desc">Buttery pâte sablée, vanilla crème pâtissière, topped with the freshest local seasonal fruits.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">₹180</span>
+          <button class="card-btn">Add to order</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cakes -->
+    <div class="menu-card reveal" data-cat="cakes">
+      <div class="menu-card-img" style="background:#F5E0E0;">🎂</div>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Cakes</span>
+        <h3 class="menu-card-name">Strawberry Gateau</h3>
+        <p class="menu-card-desc">Light chiffon sponge, whipped cream, and layers of fresh strawberries. A timeless celebration cake.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">₹580</span>
+          <button class="card-btn">Add to order</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card reveal" data-cat="cakes">
+      <div class="menu-card-img" style="background:#EAD8D8;">🍰</div>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Cakes</span>
+        <h3 class="menu-card-name">Dark Chocolate Torte</h3>
+        <p class="menu-card-desc">Intense 85% cacao torte with a glossy ganache glaze. Rich, dense, and deeply satisfying.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">₹620</span>
+          <button class="card-btn">Add to order</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drinks -->
+    <div class="menu-card reveal" data-cat="drinks">
+      <div class="menu-card-img" style="background:#E8D8C8;">☕</div>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Drinks</span>
+        <h3 class="menu-card-name">Café au Lait</h3>
+        <p class="menu-card-desc">Freshly brewed single-origin coffee with steamed whole milk. The perfect morning companion.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">₹90</span>
+          <button class="card-btn">Add to order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section id="specials">
+  <div class="specials-header">
+    <p class="section-label">Today's Specials</p>
+    <h2 class="section-title">What's <em style="color:var(--rose-light);">hot</em> today</h2>
+  </div>
+  <div class="specials-grid">
+    <div class="special-card featured">
+      <div>
+        <span class="special-emoji">🥐</span>
+        <h3 class="special-name">Almond Croissant</h3>
+        <p class="special-desc">Our bestselling day-old croissants filled with rich frangipane and topped with toasted almond flakes. Only 18 available each morning.</p>
+      </div>
+      <div>
+        <div class="special-price">₹145</div>
+        <div class="special-available">Limited · Available until noon</div>
+      </div>
+    </div>
+
+    <div class="special-card">
+      <span class="special-emoji">🍋</span>
+      <h3 class="special-name">Lemon Drizzle Cake</h3>
+      <p class="special-desc">Zesty, moist, and showered with a sharp lemon syrup glaze.</p>
+      <div class="special-price">₹520</div>
+      <div class="special-available">Whole cake · Pre-order</div>
+    </div>
+
+    <div class="special-card">
+      <span class="special-emoji">🍓</span>
+      <h3 class="special-name">Strawberry Danish</h3>
+      <p class="special-desc">Seasonal fresh strawberries on a vanilla custard pastry base.</p>
+      <div class="special-price">₹160</div>
+      <div class="special-available">While stocks last</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header">
+    <p class="section-label reveal" style="justify-content:center;">What people say</p>
+    <h2 class="section-title reveal">Loved by our <em>community</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">The sourdough here is simply the best I have ever tasted outside of Paris. The crust sings when you tap it and the crumb is perfect every single time.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">PR</div>
+        <div>
+          <div class="author-name">Priya Raghavan</div>
+          <div class="author-role">Regular customer · 6 years</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">La Farine made our wedding cake and it was absolutely breathtaking — not just beautiful but the most delicious thing our guests had ever tasted.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AM</div>
+        <div>
+          <div class="author-name">Arjun &amp; Meera</div>
+          <div class="author-role">Wedding cake clients</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">I walk past every morning and the smell alone makes my day. The croissants have ruined all other croissants for me. Worth every rupee.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SK</div>
+        <div>
+          <div class="author-name">Suresh Kumar</div>
+          <div class="author-role">Morning regular</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-map">
+    <div class="about-pattern"></div>
+    <div class="map-placeholder">
+      <span class="map-placeholder-pin">📍</span>
+      <p class="map-address">12 Baker's Lane<br>Navrangpura, Ahmedabad<br>Gujarat – 380 009</p>
+    </div>
+  </div>
+  <div class="contact-info">
+    <p class="section-label">Find Us</p>
+    <h2 class="section-title">Come <em style="color:var(--rose-light);">visit</em> us</h2>
+    <div class="hours-table">
+      <div class="hours-row">
+        <span class="hours-day">Monday – Friday</span>
+        <span class="hours-time">7:00 AM – 7:00 PM</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Saturday</span>
+        <span class="hours-time">7:00 AM – 8:00 PM</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Sunday</span>
+        <span class="hours-time">8:00 AM – 5:00 PM</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Public Holidays</span>
+        <span class="hours-time closed">Closed</span>
+      </div>
+    </div>
+    <div class="contact-links">
+      <a href="tel:+917923456789" class="contact-link">Call Us</a>
+      <a href="mailto:hello@lafarine.in" class="contact-link">Email</a>
+      <a href="#" class="contact-link">Directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <h2 class="newsletter-title">Stay in the know 🥖</h2>
+  <p class="newsletter-subtitle">Be first to hear about new breads, seasonal specials, and workshop dates.</p>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="Your email address">
+    <button class="newsletter-btn">Subscribe</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <span class="footer-brand-name">La <span>Farine</span></span>
+    <p class="footer-desc">Artisan bakers crafting honest, beautiful bread in Ahmedabad since 1998. Every loaf made with organic flour, time, and love.</p>
+    <div class="social-links">
+      <a href="#" class="social-link" aria-label="Instagram">𝕀</a>
+      <a href="#" class="social-link" aria-label="Facebook">𝔽</a>
+      <a href="#" class="social-link" aria-label="WhatsApp">𝕎</a>
+    </div>
+  </div>
+  <div>
+    <p class="footer-col-title">Menu</p>
+    <ul class="footer-links">
+      <li><a href="#menu">Breads</a></li>
+      <li><a href="#menu">Pastries</a></li>
+      <li><a href="#menu">Cakes</a></li>
+      <li><a href="#menu">Drinks</a></li>
+      <li><a href="#specials">Daily Specials</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-col-title">Info</p>
+    <ul class="footer-links">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#">Custom Orders</a></li>
+      <li><a href="#">Wedding Cakes</a></li>
+      <li><a href="#">Workshops</a></li>
+      <li><a href="#">Wholesale</a></li>
+    </ul>
+  </div>
+  <div>
+    <p class="footer-col-title">Contact</p>
+    <ul class="footer-links">
+      <li><a href="tel:+917923456789">+91 79 2345 6789</a></li>
+      <li><a href="mailto:hello@lafarine.in">hello@lafarine.in</a></li>
+      <li><a href="#">12 Baker's Lane,<br>Ahmedabad 380009</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 La Farine Artisan Bakery. All rights reserved.</p>
+  <p>Made with 🤍 in Ahmedabad</p>
+</div>
+
+<script>
+  // Nav scroll shadow
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Menu tabs
+  const tabs = document.querySelectorAll('.tab-btn');
+  const cards = document.querySelectorAll('.menu-card');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const cat = tab.dataset.cat;
+      cards.forEach(card => {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.style.display = show ? 'block' : 'none';
+      });
+    });
+  });
+
+  // Newsletter button
+  const newsletterBtn = document.querySelector('.newsletter-btn');
+  const newsletterInput = document.querySelector('.newsletter-input');
+  newsletterBtn.addEventListener('click', () => {
+    if (newsletterInput.value.includes('@')) {
+      newsletterBtn.textContent = 'Subscribed ✓';
+      newsletterBtn.style.background = '#2D6A3F';
+      newsletterInput.value = '';
+      setTimeout(() => {
+        newsletterBtn.textContent = 'Subscribe';
+        newsletterBtn.style.background = '';
+      }, 3000);
+    } else {
+      newsletterInput.style.outline = '2px solid rgba(255,255,255,0.5)';
+      setTimeout(() => newsletterInput.style.outline = '', 1500);
+    }
+  });
+
+  // Add to order feedback
+  document.querySelectorAll('.card-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const orig = btn.textContent;
+      btn.textContent = 'Added ✓';
+      btn.style.background = 'var(--sage)';
+      btn.style.color = '#fff';
+      btn.style.borderColor = 'var(--sage)';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+      }, 1800);
+    });
+  });
+</script>
+</body>
+</html>
